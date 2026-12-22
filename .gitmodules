@@ -1,0 +1,6 @@
+[submodule "project-workflows"]
+	path = project-workflows
+	url = https://github.com/jcklpe/project-workflows.git
+[submodule "design-workflows"]
+	path = design-workflows
+	url = https://github.com/jcklpe/design-workflows.git
