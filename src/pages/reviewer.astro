@@ -1,0 +1,36 @@
+---
+import '@fontsource/carlito/latin-400.css';
+import '@fontsource/carlito/latin-700.css';
+import '../styles/lesson.scss';
+import SiteHeader from '../components/SiteHeader.astro';
+import ReviewerDashboard from '../components/ReviewerDashboard.vue';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reviewer dashboard | Career Learning Lab</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#dashboard">Skip to dashboard</a>
+    <SiteHeader reviewer />
+    <main id="dashboard" tabindex="-1">
+      <header class="lesson-header">
+        <p class="level"><span class="level-label">Level 1</span> Readiness</p>
+        <h1>Reviewer dashboard</h1>
+        <p class="summary">Review and update readiness outcomes for demo learners.</p>
+      </header>
+      <noscript><p>Enable JavaScript to view and update demo records.</p></noscript>
+      <ReviewerDashboard client:load />
+    </main>
+  </body>
+</html>
+
+<style lang="scss">
+main {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem);
+}
+</style>

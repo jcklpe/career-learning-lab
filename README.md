@@ -36,7 +36,14 @@ cargo run --locked -- --demo-db list
 
 The first command starts PostgreSQL on `127.0.0.1:55432`. The Rust commands apply migrations and work with three fictional learners. The second list shows Riley's pass date and 31 days to readiness. Each learner has one current review. Running the seed again fills in missing fixture rows and preserves edits. The Docker volume keeps records across restarts. Run `docker compose stop postgres` when you finish.
 
-The Level 1 demo runs through the local Rust CLI. The web server continues to grade the Level 0 check without a database, and the readiness records have no web route. Use fake records for this workflow.
+### Open the reviewer dashboard
+With PostgreSQL running and the frontend built, start the server in local demo mode. Stop any existing Career Learning Lab server on port 8080 first.
+
+```sh
+cargo run --locked -- --demo-reviewer
+```
+
+Open <http://127.0.0.1:8080/reviewer/>. Demo mode seeds any missing fixture rows and lets you edit a learner’s outcome and review date. It binds to a loopback address and uses the same records as the CLI. Use fake records for this workflow. The normal server mode leaves the reviewer API disabled and can grade Level 0 without a database.
 
 ## Verify changes
 Run `pnpm check`, `pnpm build`, `cargo fmt --check`, and `cargo clippy --locked --all-targets -- -D warnings`. To validate the reading by itself, run `cargo run --locked -- --validate-content`.

@@ -1,4 +1,4 @@
-use std::{env, error::Error, io, path::PathBuf};
+use std::{env, error::Error, io, net::SocketAddr, path::PathBuf};
 
 use axum::{Json, Router, extract::DefaultBodyLimit, routing::post};
 use serde::{Deserialize, Serialize};
@@ -63,7 +63,7 @@ fn validate_reading() -> Result<(), Box<dyn Error>> {
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
     validate_reading()?;
-    match env::args().nth(1).as_deref() {
+    let demo_reviewer = match env::args().nth(1).as_deref() {
         Some("--validate-content") => {
             println!("Validated the Enterprise Resources Tailless reading.");
             return Ok(());
@@ -71,21 +71,38 @@ async fn main() -> Result<(), Box<dyn Error>> {
         Some("--demo-db") => {
             return readiness::run_demo(&env::args().skip(2).collect::<Vec<_>>()).await;
         }
+        Some("--demo-reviewer") => true,
         Some(_) => {
-            return Err("usage: career-learning-lab [--validate-content | --demo-db ...]".into());
+            return Err(
+                "usage: career-learning-lab [--validate-content | --demo-db ... | --demo-reviewer]"
+                    .into(),
+            );
         }
-        None => {}
+        None => false,
+    };
+
+    let address = env::var("CLL_BIND").unwrap_or_else(|_| "127.0.0.1:8080".into());
+    if demo_reviewer
+        && !address
+            .parse::<SocketAddr>()
+            .is_ok_and(|address| address.ip().is_loopback())
+    {
+        return Err(
+            "The demo reviewer requires an explicit loopback address, such as 127.0.0.1:8080"
+                .into(),
+        );
     }
 
-    let api = Router::new()
-        .route("/lessons/enterprise-resources/check", post(grade))
-        .layer(DefaultBodyLimit::max(1024));
+    let mut api = Router::new().route("/lessons/enterprise-resources/check", post(grade));
+    if demo_reviewer {
+        api = api.merge(readiness::demo_routes().await?);
+    }
+    let api = api.layer(DefaultBodyLimit::max(1024));
 
     let dist = PathBuf::from(env::var_os("CLL_DIST_DIR").unwrap_or_else(|| "dist".into()));
     let app = Router::new()
         .nest("/api", api)
         .fallback_service(ServeDir::new(dist));
-    let address = env::var("CLL_BIND").unwrap_or_else(|_| "127.0.0.1:8080".into());
     let listener = TcpListener::bind(address).await?;
     println!(
         "Career Learning Lab is listening at http://{}",

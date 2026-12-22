@@ -1,0 +1,14 @@
+---
+interface Props {
+  reviewer?: boolean;
+}
+
+const { reviewer = false } = Astro.props;
+---
+<header class="topbar">
+  <div class="color-band" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="topbar-inner">
+    <span class="brand">Career Learning Lab</span>
+    {reviewer ? <a href="/">Level 0 lesson</a> : <span class="prototype">Sample lesson</span>}
+  </div>
+</header>

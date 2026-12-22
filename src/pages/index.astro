@@ -2,6 +2,7 @@
 import '@fontsource/carlito/latin-400.css';
 import '@fontsource/carlito/latin-700.css';
 import '../styles/lesson.scss';
+import SiteHeader from '../components/SiteHeader.astro';
 import ReadingBlock from '../components/ReadingBlock.astro';
 import KnowledgeCheck from '../components/KnowledgeCheck.vue';
 import reading from '../../content/enterprise-resources.json';
@@ -22,13 +23,7 @@ const sections = blocks.filter((node) => node.type === 'heading');
   </head>
   <body>
     <a class="skip-link" href="#lesson">Skip to lesson</a>
-    <header class="topbar">
-      <div class="color-band" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="topbar-inner">
-        <span class="brand">Career Learning Lab</span>
-        <span class="prototype">Sample lesson</span>
-      </div>
-    </header>
+    <SiteHeader />
 
     <div class="layout">
       <nav class="lesson-nav" aria-label="On this page">
