@@ -90,12 +90,13 @@ legend {
   align-items: baseline;
   gap: .8rem;
   padding: .75rem 1rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-border);
   border-radius: .35rem;
   background: var(--white);
   cursor: pointer;
 
-  &:hover,
+  &:hover { border-color: var(--accent); }
+
   &:has(:checked) {
     border-color: var(--accent);
     background: var(--wash);
@@ -119,24 +120,25 @@ button {
   font-weight: 700;
   cursor: pointer;
 
-  &:hover:enabled { background: #10463e; }
+  &:hover:enabled { background: var(--accent-dark); }
 
   &:disabled {
-    background: #e5e8e4;
-    color: #52615a;
+    background: var(--panel);
+    color: var(--muted);
     cursor: default;
   }
 }
 
 .feedback {
   margin: 1rem 0 0;
-  border-inline-start: .25rem solid #9a6428;
+  border: 1px solid var(--warning);
   padding: .65rem .9rem;
-  background: #fff2df;
+  background: var(--warning-wash);
+  border-radius: .35rem;
 
   &.correct {
     border-color: var(--accent);
-    background: var(--wash);
+    background: var(--white);
   }
 
   p { margin: .15rem 0 0; }

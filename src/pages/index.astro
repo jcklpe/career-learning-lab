@@ -1,6 +1,6 @@
 ---
-import '@fontsource-variable/dm-sans';
-import '@fontsource-variable/newsreader';
+import '@fontsource/carlito/latin-400.css';
+import '@fontsource/carlito/latin-700.css';
 import '../styles/lesson.scss';
 import ReadingBlock from '../components/ReadingBlock.astro';
 import KnowledgeCheck from '../components/KnowledgeCheck.vue';
@@ -23,8 +23,9 @@ const sections = blocks.filter((node) => node.type === 'heading');
   <body>
     <a class="skip-link" href="#lesson">Skip to lesson</a>
     <header class="topbar">
+      <div class="color-band" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="topbar-inner">
-        <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Career Learning Lab</span>
+        <span class="brand">Career Learning Lab</span>
         <span class="prototype">Sample lesson</span>
       </div>
     </header>
@@ -41,7 +42,7 @@ const sections = blocks.filter((node) => node.type === 'heading');
       <main id="lesson" tabindex="-1">
         <article>
           <header class="lesson-header">
-            <p class="level">Level 0 <span aria-hidden="true">/</span> Resource orientation</p>
+            <p class="level"><span class="level-label">Level 0</span> Resource orientation</p>
             <ReadingBlock node={title} />
             <p class="summary">{reading.doc.excerpt}</p>
           </header>
