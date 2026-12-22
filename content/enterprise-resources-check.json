@@ -1,0 +1,8 @@
+{
+  "scenario": "Jordan has a résumé draft and an internship application due tomorrow. They ask you where to get feedback. What would you do first?",
+  "choices": [
+    { "id": "send-directory", "label": "Send Jordan the full resource directory so they can compare their options." },
+    { "id": "match-need", "label": "Ask what kind of feedback Jordan needs, then check which resource is available before the deadline." },
+    { "id": "refer-immediately", "label": "Tell Jordan to book a career coaching appointment as soon as possible." }
+  ]
+}

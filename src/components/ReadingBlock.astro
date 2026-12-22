@@ -1,0 +1,30 @@
+---
+interface Span {
+  text: string;
+  marks?: string[];
+}
+
+interface Props {
+  node: { id: string; type: string; level?: number; inline: Span[] };
+}
+
+const { node } = Astro.props;
+const tagName = node.type === 'paragraph' ? 'p' : `h${node.level}`;
+if (!['h1', 'h2', 'p'].includes(tagName) || !['heading', 'paragraph'].includes(node.type)) {
+  throw new Error(`Unsupported reading block ${node.id} (${node.type})`);
+}
+for (const span of node.inline) {
+  if (typeof span.text !== 'string' ||
+      Object.keys(span).some((key) => key !== 'text' && key !== 'marks') ||
+      (span.marks?.length ?? 0) > 1 ||
+      span.marks?.some((mark) => mark !== 'strong' && mark !== 'em')) {
+    throw new Error(`Unsupported reading span in ${node.id}`);
+  }
+}
+const Tag = tagName as 'h1' | 'h2' | 'p';
+---
+
+<Tag id={node.id}>{node.inline.map((span) => {
+  const Mark = span.marks?.[0] as 'strong' | 'em' | undefined;
+  return Mark ? <Mark>{span.text}</Mark> : span.text;
+})}</Tag>

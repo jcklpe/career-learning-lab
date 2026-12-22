@@ -1,0 +1,62 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/newsreader';
+import '../styles/lesson.scss';
+import ReadingBlock from '../components/ReadingBlock.astro';
+import KnowledgeCheck from '../components/KnowledgeCheck.vue';
+import reading from '../../content/enterprise-resources.json';
+import check from '../../content/enterprise-resources-check.json';
+
+const nodes = reading.doc.children.map((id) => reading.nodes[id as keyof typeof reading.nodes]);
+const [title, ...blocks] = nodes;
+const sections = blocks.filter((node) => node.type === 'heading');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content={reading.doc.excerpt}>
+    <title>{title.inline[0].text} | Career Learning Lab</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#lesson">Skip to lesson</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Career Learning Lab</span>
+        <span class="prototype">Sample lesson</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="lesson-nav" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul>
+          {sections.map((node) => <li><a href={`#${node.id}`}>{node.inline[0].text}</a></li>)}
+          <li><a href="#knowledge-check">Knowledge check</a></li>
+        </ul>
+      </nav>
+
+      <main id="lesson" tabindex="-1">
+        <article>
+          <header class="lesson-header">
+            <p class="level">Level 0 <span aria-hidden="true">/</span> Resource orientation</p>
+            <ReadingBlock node={title} />
+            <p class="summary">{reading.doc.excerpt}</p>
+          </header>
+
+          <div class="reading">
+            {blocks.map((node) => <ReadingBlock node={node} />)}
+          </div>
+
+          <section class="check" id="knowledge-check" aria-labelledby="check-title">
+            <h2 id="check-title">Knowledge check</h2>
+            <noscript><p>Enable JavaScript to submit the knowledge check.</p></noscript>
+            <KnowledgeCheck client:load scenario={check.scenario} choices={check.choices} />
+          </section>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "doc": {
+    "schema": "content-graph/0.1",
+    "id": "lesson-enterprise-resources",
+    "kind": "page",
+    "slug": "enterprise-resources",
+    "excerpt": "Help a student find the right career resource and leave with a clear next step.",
+    "children": [
+      "heading-enterprise-resources",
+      "heading-start-with-the-need",
+      "paragraph-identify-the-need",
+      "heading-make-the-referral",
+      "paragraph-check-the-details",
+      "paragraph-close-the-loop"
+    ]
+  },
+  "nodes": {
+    "heading-enterprise-resources": {
+      "id": "heading-enterprise-resources",
+      "type": "heading",
+      "level": 1,
+      "inline": [{ "text": "Enterprise Resources" }]
+    },
+    "heading-start-with-the-need": {
+      "id": "heading-start-with-the-need",
+      "type": "heading",
+      "level": 2,
+      "inline": [{ "text": "Start with the student’s need" }]
+    },
+    "paragraph-identify-the-need": {
+      "id": "paragraph-identify-the-need",
+      "type": "paragraph",
+      "inline": [
+        { "text": "Start with a question.", "marks": ["strong"] },
+        { "text": " What is the student trying to get done, and when do they need it? Two students asking for résumé help may need different things. One may be writing a first draft, while the other needs feedback before an application closes." }
+      ]
+    },
+    "heading-make-the-referral": {
+      "id": "heading-make-the-referral",
+      "type": "heading",
+      "level": 2,
+      "inline": [{ "text": "Make a referral they can act on" }]
+    },
+    "paragraph-check-the-details": {
+      "id": "paragraph-check-the-details",
+      "type": "paragraph",
+      "inline": [
+        { "text": "Check the current resource listing for what the service offers, who can use it, and how to get started. If there’s a deadline, check whether the service is available in time." }
+      ]
+    },
+    "paragraph-close-the-loop": {
+      "id": "paragraph-close-the-loop",
+      "type": "paragraph",
+      "inline": [
+        { "text": "Share one next step.", "marks": ["strong"] },
+        { "text": " Say why the resource fits and give the student a specific link or action. If the first option won’t work in time, help them find one that will." }
+      ]
+    }
+  },
+  "assets": {}
+}

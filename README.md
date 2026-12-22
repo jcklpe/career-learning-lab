@@ -1,10 +1,24 @@
 # Career Learning Lab
-A learning management system for UT Career Success. The first milestone is one Level 0 lesson a reviewer can click through from reading to a knowledge check and feedback.
+A custom learning management system for UT Career Success. The first milestone is a clickable Level 0 lesson with a reading, a knowledge check, and feedback.
+
+## Run the lesson locally
+Install Node.js 22.12 or newer, pnpm 12, and a current stable Rust toolchain. Run these commands from the repository root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+cargo run --locked
+```
+
+Open <http://127.0.0.1:8080>. The Rust server serves the built Astro site and grades answers on the same origin. For frontend development, keep the Rust server running on port 8080 and run `pnpm dev` in a second terminal. Astro proxies `/api` to Rust. Restart Rust after editing the backend. The built site uses `dist/` by default. Set `CLL_DIST_DIR` or `CLL_BIND` to override the static directory or listening address.
 
 ## Prototype
-Map the learner journey from the timeline and levels decks. Then build the Enterprise Resources lesson in Nuxt, Vue, TypeScript, and SCSS. Use a fictional referral scenario so the demo can run locally or as a static site with sample data.
+Astro renders the Enterprise Resources reading as static HTML. A Vue island submits the fictional referral scenario to Rust (Axum) and displays feedback. The prototype uses sample data, and submissions are evaluated without storing attempts or identifying learners.
 
-Store lesson readings in the Tailless [content-graph/0.1 format](https://github.com/jcklpe/tailless-spec/blob/main/content-graph.md) and use `tailless-core` tooling to validate them. This keeps the source compatible with Tail Editor for future authoring. The first milestone covers the learner experience. The app owns the knowledge check and feedback. The hosting provider and the system of record for learner results are open decisions.
+The reading lives in [Tailless content-graph/0.1](https://github.com/jcklpe/tailless-spec/blob/main/content-graph.md) format. The build runs the matching validator from `tailless-core` (`tailless-store`). The lesson renderer supports headings, paragraphs, and basic emphasis. Tail Editor authoring can be added later. The separate knowledge check is graded by the app.
+
+## Verify changes
+Run `pnpm check`, `pnpm build`, `cargo fmt --check`, and `cargo clippy --locked --all-targets -- -D warnings`. To validate the reading by itself, run `cargo run --locked -- --validate-content`.
 
 ## Start work
 Restore the pinned workflow packages in an existing checkout.

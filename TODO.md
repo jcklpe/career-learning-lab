@@ -1,7 +1,9 @@
 # Project Work
+## Active
+- [Level 0 lesson](docs/active-spikes/level-0-lesson.md) · [Implementation and review](docs/active-spikes/level-0-lesson.todo.md)
+
 ## Next
-- Map the learner progression from the timeline and levels decks.
-- Build and review one Level 0 Enterprise Resources lesson with a knowledge check and feedback. Validate the reading against the Tailless content graph format.
+- Map the learner progression from the timeline and levels decks and confirm the lesson’s resource references.
 
 ## Open decisions
 - Pick a preview host when the local demo is ready.

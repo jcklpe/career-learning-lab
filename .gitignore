@@ -7,3 +7,5 @@ node_modules/
 .output/
 dist/
 docs/project-workflows.local.toml
+.astro/
+target/
