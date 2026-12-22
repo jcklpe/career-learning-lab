@@ -17,6 +17,27 @@ Astro renders the Enterprise Resources reading as static HTML. A Vue island subm
 
 The reading lives in [Tailless content-graph/0.1](https://github.com/jcklpe/tailless-spec/blob/main/content-graph.md) format. The build runs the matching validator from `tailless-core` (`tailless-store`). The lesson renderer supports headings, paragraphs, and basic emphasis. Tail Editor authoring can be added later. The separate knowledge check is graded by the app.
 
+## Try PostgreSQL locally
+Start Docker Desktop or a compatible Docker engine. If the repository has no `.env` file, create one with a generated local password.
+
+```sh
+(umask 077 && set -C && printf 'CLL_POSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 24)" > .env)
+```
+
+If `.env` already exists, keep the existing `CLL_POSTGRES_PASSWORD` or add it once. Keep the same password for an initialized volume. The file is ignored by Git.
+
+```sh
+docker compose up -d --wait postgres
+cargo run --locked -- --demo-db seed
+cargo run --locked -- --demo-db list
+cargo run --locked -- --demo-db record demo-riley ready 2026-12-03
+cargo run --locked -- --demo-db list
+```
+
+The first command starts PostgreSQL on `127.0.0.1:55432`. The Rust commands apply migrations and work with three fictional learners. The second list shows Riley's pass date and 31 days to readiness. Each learner has one current review. Running the seed again fills in missing fixture rows and preserves edits. The Docker volume keeps records across restarts. Run `docker compose stop postgres` when you finish.
+
+The Level 1 demo runs through the local Rust CLI. The web server continues to grade the Level 0 check without a database, and the readiness records have no web route. Use fake records for this workflow.
+
 ## Verify changes
 Run `pnpm check`, `pnpm build`, `cargo fmt --check`, and `cargo clippy --locked --all-targets -- -D warnings`. To validate the reading by itself, run `cargo run --locked -- --validate-content`.
 

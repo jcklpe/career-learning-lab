@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: career_learning_lab
+      POSTGRES_USER: career_learning_lab
+      POSTGRES_PASSWORD: ${CLL_POSTGRES_PASSWORD:?Set CLL_POSTGRES_PASSWORD for the local database}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "career_learning_lab", "-d", "career_learning_lab"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  postgres-data:

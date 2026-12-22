@@ -6,6 +6,8 @@ use tailless_store::{Graph, validate};
 use tokio::net::TcpListener;
 use tower_http::services::ServeDir;
 
+mod readiness;
+
 #[derive(Deserialize)]
 #[serde(rename_all = "kebab-case")]
 enum Choice {
@@ -66,7 +68,12 @@ async fn main() -> Result<(), Box<dyn Error>> {
             println!("Validated the Enterprise Resources Tailless reading.");
             return Ok(());
         }
-        Some(_) => return Err("usage: career-learning-lab [--validate-content]".into()),
+        Some("--demo-db") => {
+            return readiness::run_demo(&env::args().skip(2).collect::<Vec<_>>()).await;
+        }
+        Some(_) => {
+            return Err("usage: career-learning-lab [--validate-content | --demo-db ...]".into());
+        }
         None => {}
     }
 
